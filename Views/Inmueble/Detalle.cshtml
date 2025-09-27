@@ -1,0 +1,94 @@
+@model Inmueble
+@{
+    ViewData["Title"] = "Detalle del Inmueble";
+    bool tieneReservaActiva = ViewBag.TieneReservaActiva ?? false;
+}
+
+<h1>@Model.Titulo</h1>
+<p><strong>Código:</strong> @Model.Codigo</p>
+
+<img src="~/images/@Model.Imagen" alt="@Model.Titulo" class="img-fluid" style="max-width: 400px;">
+
+<div class="mt-3">
+    <p><strong>Tipo:</strong> @Model.Tipo</p>
+    <p><strong>Ciudad:</strong> @Model.Ciudad</p>
+    <p><strong>Dirección:</strong> @Model.Direccion</p>
+    <p><strong>Precio:</strong> S/ @Model.Precio.ToString("N2")</p>
+    <p><strong>Dormitorios:</strong> @Model.Dormitorios</p>
+    <p><strong>Baños:</strong> @Model.Banos</p>
+    <p><strong>Metros Cuadrados:</strong> @Model.MetrosCuadrados m²</p>
+    <p><strong>Estado:</strong> @(Model.Activo ? "Disponible" : "No disponible")</p>
+</div>
+
+<!-- PASO 1: FORMULARIO AGENDAR VISITA -->
+<hr>
+<h3>Agendar Visita</h3>
+
+@if (User.Identity.IsAuthenticated)
+{
+    <form asp-action="AgendarVisita" method="post">
+        <input type="hidden" name="inmuebleId" value="@Model.Id" />
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label for="fechaInicio">Fecha y Hora de Inicio:</label>
+                    <input type="datetime-local" id="fechaInicio" name="fechaInicio" class="form-control" required 
+                           min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label for="fechaFin">Fecha y Hora de Fin:</label>
+                    <input type="datetime-local" id="fechaFin" name="fechaFin" class="form-control" required 
+                           min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group mb-3">
+            <label for="notas">Notas:</label>
+            <textarea id="notas" name="notas" class="form-control" rows="3" 
+                      placeholder="Observaciones o requisitos especiales..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-success">Solicitar Visita</button>
+    </form>
+
+    <!-- PASO 3: BOTÓN RESERVAR AHORA -->
+    <hr>
+    <h3>Reservar Inmueble</h3>
+    
+    @if (!tieneReservaActiva)
+    {
+        <form asp-action="CrearReserva" method="post" style="display: inline;">
+            <input type="hidden" name="inmuebleId" value="@Model.Id" />
+            <button type="submit" class="btn btn-warning">Reservar Ahora (48 horas)</button>
+        </form>
+        <small class="text-muted d-block mt-1">La reserva será válida por 48 horas</small>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Este inmueble tiene una reserva activa. No puede ser reservado nuevamente.
+        </div>
+    }
+    
+    <!-- PASO 6: MENSAJES DE ÉXITO/ERROR -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger mt-3">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success mt-3">@TempData["Success"]</div>
+    }
+}
+else
+{
+    <div class="alert alert-info">
+        <p>Debes <a href="/Identity/Account/Login" class="alert-link">iniciar sesión</a> para agendar visitas o reservar.</p>
+    </div>
+}
+
+<a href="/Inmueble/Catalogo" class="btn btn-secondary mt-3">Volver al catálogo</a>

@@ -1,0 +1,25 @@
+@model List<Inmueble>
+@{
+    ViewData["Title"] = "Catálogo de Inmuebles";
+}
+
+<h2>Catálogo de Inmuebles</h2>
+
+<div class="row">
+    @foreach (var item in Model) {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">@item.Titulo</h5>
+                    <p class="card-text">
+                        <strong>Código:</strong> @item.Codigo<br>
+                        <strong>Tipo:</strong> @item.Tipo<br>
+                        <strong>Ciudad:</strong> @item.Ciudad<br>
+                        <strong>Precio:</strong> S/ @item.Precio.ToString("N2")
+                    </p>
+                    <a href="/Inmueble/Detalle/@item.Id" class="btn btn-primary">Ver detalle</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
