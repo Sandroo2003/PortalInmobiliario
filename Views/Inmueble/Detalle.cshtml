@@ -1,0 +1,23 @@
+@model Inmueble
+@{
+    ViewData["Title"] = "Detalle del Inmueble";
+}
+
+<h1>@Model.Titulo</h1>
+<p><strong>Código:</strong> @Model.Codigo</p>
+
+<img src="~/images/@Model.Imagen" alt="@Model.Titulo" class="img-fluid" style="max-width: 400px;">
+
+<div class="mt-3">
+    <p><strong>Tipo:</strong> @Model.Tipo</p>
+    <p><strong>Ciudad:</strong> @Model.Ciudad</p>
+    <p><strong>Dirección:</strong> @Model.Direccion</p>
+    <p><strong>Precio:</strong> S/ @Model.Precio.ToString("N2")</p>
+    <p><strong>Dormitorios:</strong> @Model.Dormitorios</p>
+    <p><strong>Baños:</strong> @Model.Banos</p>
+    <p><strong>Metros Cuadrados:</strong> @Model.MetrosCuadrados m²</p>
+    <p><strong>Estado:</strong> @(Model.Activo ? "Disponible" : "No disponible")</p>
+</div>
+
+<a href="/Visita/Agendar/@Model.Id" class="btn btn-success">Agendar visita</a>
+<a href="/Inmueble/Catalogo" class="btn btn-secondary">Volver al catálogo</a>

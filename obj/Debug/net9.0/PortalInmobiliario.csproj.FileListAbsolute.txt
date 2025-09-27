@@ -291,3 +291,4 @@ C:\Users\Sandro\PortalInmobiliario\obj\Debug\net9.0\refint\PortalInmobiliario.dl
 C:\Users\Sandro\PortalInmobiliario\obj\Debug\net9.0\PortalInmobiliario.pdb
 C:\Users\Sandro\PortalInmobiliario\obj\Debug\net9.0\PortalInmobiliario.genruntimeconfig.cache
 C:\Users\Sandro\PortalInmobiliario\obj\Debug\net9.0\ref\PortalInmobiliario.dll
+C:\Users\Sandro\PortalInmobiliario\obj\Debug\net9.0\PortalInmobiliario.sourcelink.json
